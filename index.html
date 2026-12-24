@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maligayang Pasko, Tropa!</title>
+<meta name="claude:search" content="A Filipino Christmas greeting for friends with a spinning parol star lantern and fireworks. Type your name to get a greeting and draw a funny barkada award.">
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--gold:#ffd23f;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 20%,#14506b,#0a1a3f 55%,#050819) fixed;color:#fff;font:400 clamp(1rem,2.5vw,1.2rem)/1.6 Poppins,sans-serif;text-align:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;max-width:40rem;margin:auto;padding:1.5rem 1rem 3rem}
+.parol{width:clamp(12rem,50vw,18rem);display:block;margin:auto;filter:drop-shadow(0 0 1.5rem var(--gold));animation:sway 3s ease-in-out infinite alternate;transform-origin:top}
+@keyframes sway{from{rotate:-6deg}to{rotate:6deg}}
+.ring{transform-origin:100px 100px;animation:spin 8s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+h1{font:400 clamp(2.4rem,10vw,4.5rem)/1.2 Lobster,cursive;color:var(--gold);text-shadow:0 .25rem 0 #c81d4e;margin:1rem 0}
+.box{background:#ffffff14;border:2px solid #ffd23f66;border-radius:1.5rem;padding:1.2rem;margin:1.2rem 0}
+input,button{font:inherit;border-radius:3rem;padding:.7rem 1.4rem;margin:.3rem;border:2px solid var(--gold)}
+input{background:#fff;color:#0a1a3f;text-align:center;max-width:100%}
+button{background:linear-gradient(135deg,#ffd23f,#ff8a3d);color:#2b0b14;font-weight:700;cursor:pointer}
+#award{font-weight:700;color:var(--gold);min-height:3.2rem}
+body{overflow-x:hidden}
+.lights{position:fixed;top:env(safe-area-inset-top,0);left:0;right:0;display:flex;justify-content:space-around;border-top:2px solid #000;pointer-events:none;z-index:2}
+.lights i{width:.7rem;height:1.1rem;border-radius:50%;background:currentColor;color:#ffd23f;box-shadow:0 0 1rem .25rem currentColor;animation:blink .9s infinite alternate}
+.lights i:nth-child(3n){color:#ff5d84;animation-delay:.3s}.lights i:nth-child(3n+1){color:#3ee6a8;animation-delay:.6s}
+@keyframes blink{to{opacity:.25}}
+.mini{position:fixed;top:1.2rem;font-size:clamp(2rem,7vw,4rem);color:#ffd23f;text-shadow:0 0 1.5rem #ff8a3d;animation:sway 2s ease-in-out infinite alternate;transform-origin:top;pointer-events:none}
+h1{background:linear-gradient(100deg,#ffd23f 25%,#fff 45%,#ff7aa2 55%,#ffd23f 75%) 0/250%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 .25rem 0 #c81d4e);animation:shine 4s linear infinite;padding:0 .3rem}
+@keyframes shine{to{background-position:-250%}}
+.box{backdrop-filter:blur(6px);box-shadow:0 0 2rem #ffd23f33,inset 0 0 2rem #ffffff11}
+#award{font-size:1.4em}
+#award.win{animation:pop .7s}
+@keyframes pop{50%{scale:1.25}}
+button{box-shadow:0 0 1.2rem #ff8a3d88;transition:scale .2s}button:hover{scale:1.07}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<span class="mini" style="left:4%">✴</span><span class="mini" style="right:4%">✴</span>
+<main>
+  <svg class="parol" viewBox="0 0 200 240" role="img" aria-label="Parol">
+    <path d="M55 150 35 235M65 155 60 238M145 150 165 235M135 155 140 238" stroke="#ff5d84" stroke-width="6"/>
+    <circle cx="100" cy="100" r="92" fill="none" stroke="#3ee6a8" stroke-width="6"/>
+    <path d="M100 8 122 70 188 72 136 112 154 176 100 138 46 176 64 112 12 72 78 70Z" fill="#ffd23f" stroke="#c81d4e" stroke-width="5"/>
+    <g class="ring" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="3 14"><circle cx="100" cy="100" r="36"/></g>
+    <circle cx="100" cy="100" r="20" fill="#c81d4e"/>
+  </svg>
+  <h1 id="title">Maligayang Pasko Sayo Tropa!</h1>
+  <p class="box">Sana masaya ang pasko nyo mga idol, at sana ngayong pasko ay maalala mo parin ako, hinahanap-hanap pag-ibig mo at kahit wala kana, nangangarap at umaasa parin ako. labyu eerp😘😘😘</p>
+  <div class="box">
+    <input id="name" maxlength="20" placeholder="Pangalan mo, tropa" aria-label="Pangalan mo">
+    <button id="go">Click this shit man</button>
+    <p id="award" aria-live="polite"></p>
+  </div>
+  <button id="boom">Putukan mo erp!</button>
+  <button id="music">Sweet Music</button>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const awards = ["Hari o Reyna ng “Otw na”","Pinakamatakaw sa Noche Buena","Tagapagmana ng Videoke","Certified Utang Muna","Pinakamaingay sa Group Chat","Laging Nag-aaya ng emel","Laging Nag-aaya ng shot"];
+const c = $('fx'), x = c.getContext('2d'), rand = n => Math.random() * n;
+let bits = [], rockets = [], rolling = false;
+const snow = Array.from({length: 100}, () => ({x: rand(1), y: rand(1), r: rand(2.5) + .7}));
+const size = () => { c.width = innerWidth; c.height = innerHeight; };
+addEventListener('resize', size); size();
+function burst(px = c.width * (.1 + rand(.8)), py = c.height * (.1 + rand(.5))) {
+  const hue = rand(360);
+  for (let i = 0; i < 90; i++) {
+    const a = rand(6.3), v = rand(5) + .5;
+    bits.push({x: px, y: py, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, color: `hsl(${hue + rand(40)} 100% 65%)`});
+  }
+}
+const rocket = () => rockets.push({x: c.width * (.1 + rand(.8)), y: c.height, top: c.height * (.1 + rand(.4))});
+const show = () => { for (let i = 0; i < 10; i++) setTimeout(rocket, i * 220); };
+function dot(px, py, r, color, a) {
+  x.globalAlpha = a; x.fillStyle = color;
+  x.beginPath(); x.arc(px, py, r, 0, 7); x.fill();
+}
+function frame() {
+  x.globalCompositeOperation = 'destination-out';
+  x.globalAlpha = 1; x.fillStyle = 'rgba(0,0,0,.25)';
+  x.fillRect(0, 0, c.width, c.height);
+  x.globalCompositeOperation = 'lighter';
+  for (const s of snow) {
+    s.y = (s.y + s.r * .0006) % 1;
+    dot(s.x * c.width + Math.sin(s.y * 25) * 12, s.y * c.height, s.r, '#fff', .6);
+  }
+  rockets = rockets.filter(r => {
+    r.y -= 10;
+    dot(r.x, r.y, 3, '#ffe6a8', 1);
+    if (r.y > r.top) return true;
+    burst(r.x, r.y);
+    if (Date.now() < soundUntil) bang();
+    return false;
+  });
+  bits = bits.filter(p => (p.life -= .013) > 0);
+  for (const p of bits) {
+    p.x += p.vx; p.y += p.vy; p.vy += .04;
+    dot(p.x, p.y, 7, p.color, p.life * .15);
+    dot(p.x, p.y, 2.6, p.color, p.life);
+  }
+  requestAnimationFrame(frame);
+}
+frame(); show(); setInterval(rocket, 1200);
+function draw() {
+  const name = $('name').value.trim();
+  if (!name) { $('name').placeholder = 'I-type muna ang pangalan'; $('name').focus(); return; }
+  if (rolling) return;
+  rolling = true;
+  $('title').textContent = `Maligayang Pasko, ${name}!`;
+  $('award').classList.remove('win');
+  let n = Math.floor(rand(awards.length)), turns = 0;
+  const spin = () => {
+    $('award').textContent = `🎁 ${awards[n++ % awards.length]}`;
+    if (++turns < 22) return setTimeout(spin, 50 + turns * turns / 2);
+    $('award').textContent = '🏆 ' + $('award').textContent.slice(3);
+    $('award').classList.add('win');
+    rolling = false;
+    show();
+  };
+  spin();
+}
+let audio, loop;
+const notes = 'EEE-EEE-EGCDE---FFFFFEEEEDDEDG--', hz = {C:523, D:587, E:659, F:698, G:784};
+$('music').onclick = () => {
+  if (loop) { clearInterval(loop); loop = null; $('music').textContent = 'Patugtugin'; return; }
+  audio = audio || new AudioContext(); audio.resume();
+  let i = 0;
+  loop = setInterval(() => {
+    const note = notes[i++ % notes.length];
+    if (!hz[note]) return;
+    const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+    o.frequency.value = hz[note];
+    g.gain.setValueAtTime(.2, t); g.gain.exponentialRampToValueAtTime(.001, t + .6);
+    o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .6);
+  }, 230);
+  $('music').textContent = 'Ihinto';
+};
+$('go').onclick = draw;
+$('name').onkeydown = e => { if (e.key === 'Enter') draw(); };
+let soundUntil = 0;
+function bang() {
+  const t = audio.currentTime, len = audio.sampleRate * .9;
+  const buffer = audio.createBuffer(1, len, audio.sampleRate), data = buffer.getChannelData(0);
+  for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 3 * (i > len * .25 && Math.random() < .02 ? 4 : 1);
+  const src = audio.createBufferSource(), low = audio.createBiquadFilter(), g = audio.createGain();
+  src.buffer = buffer;
+  low.type = 'lowpass'; low.frequency.setValueAtTime(3000, t); low.frequency.exponentialRampToValueAtTime(300, t + .9);
+  g.gain.value = .5;
+  src.connect(low).connect(g).connect(audio.destination);
+  src.start(t);
+}
+function whistle() {
+  const t = audio.currentTime, o = audio.createOscillator(), g = audio.createGain();
+  o.frequency.setValueAtTime(500, t); o.frequency.exponentialRampToValueAtTime(1800, t + .8);
+  g.gain.setValueAtTime(.08, t); g.gain.exponentialRampToValueAtTime(.001, t + .8);
+  o.connect(g).connect(audio.destination);
+  o.start(t); o.stop(t + .8);
+}
+$('boom').onclick = () => {
+  audio = audio || new AudioContext(); audio.resume();
+  soundUntil = Date.now() + 4000;
+  whistle();
+  show();
+};
+addEventListener('click', e => { if (!e.target.closest('button, input')) burst(e.clientX, e.clientY); });
+</script>
+</body>
+</html>
